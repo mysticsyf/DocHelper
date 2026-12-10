@@ -1,0 +1,11 @@
+@DocHelper.Api_HostAddress = http://localhost:5209
+
+GET {{DocHelper.Api_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{DocHelper.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,274 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document AI Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="sidebar-header">
+                <h2>Document AI</h2>
+                <button id="newChatBtn" class="new-chat-btn">+ New Chat</button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-page="chat">💬 Chat</button>
+                <button class="nav-item" data-page="documents">📁 My Documents</button>
+                <button class="nav-item" data-page="history">🕘 Recent History</button>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="user-profile">
+                    <div class="user-avatar">U</div>
+                    <div>
+                        <strong>User</strong>
+                        <small>Personal Workspace</small>
+                    </div>
+                </div>
+            </div>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Chat Page -->
+            <div id="chatPage" class="page">
+
+                <header class="top-header">
+                    <div>
+                        <h3>AI Assistant</h3>
+                        <p>Your personal documentation assistant</p>
+                    </div>
+                    <span class="status-indicator">● Ready</span>
+                </header>
+
+                <section class="chat-area" id="chatArea">
+
+                    <div class="welcome-screen" id="welcomeScreen">
+                        <div class="welcome-icon">✦</div>
+
+                        <h1>How can I help you?</h1>
+
+                        <p>
+                            Upload your documents or describe what you
+                            would like me to create.
+                        </p>
+
+                        <div class="suggestion-container">
+
+                            <button class="suggestion-card"
+                                data-prompt="Create a professional Word report using my uploaded documents.">
+                                <span>📄</span>
+                                <strong>Create a document</strong>
+                                <small>Generate Word, PDF and Excel files</small>
+                            </button>
+
+                            <button class="suggestion-card"
+                                data-prompt="Analyze my uploaded documents and summarize the important information.">
+                                <span>🔍</span>
+                                <strong>Analyze documents</strong>
+                                <small>Read and understand uploaded files</small>
+                            </button>
+
+                            <button class="suggestion-card"
+                                data-prompt="Check my uploaded spreadsheet and verify its calculations.">
+                                <span>🧮</span>
+                                <strong>Calculate and analyze</strong>
+                                <small>Work with numbers and formulas</small>
+                            </button>
+
+                            <button class="suggestion-card"
+                                data-prompt="Help me correct and modify my existing document.">
+                                <span>✏️</span>
+                                <strong>Edit a document</strong>
+                                <small>Correct errors and modify content</small>
+                            </button>
+
+                        </div>
+                    </div>
+
+                </section>
+
+                <footer class="input-section">
+
+                    <div class="input-container">
+
+                        <div id="attachmentPreview" class="attachment-preview"></div>
+
+                        <textarea
+                            id="messageInput"
+                            placeholder="Ask me to create, edit or analyze documents..."
+                            rows="2"></textarea>
+
+                        <div class="input-toolbar">
+
+                            <div class="toolbar-left">
+
+                                <label for="fileInput" class="attach-btn">
+                                    ＋ Attach files
+                                </label>
+
+                                <input
+                                    type="file"
+                                    id="fileInput"
+                                    multiple
+                                    accept=".doc,.docx,.pdf,.xls,.xlsx,.csv,.txt,.png,.jpg,.jpeg,.webp"
+                                    hidden
+                                />
+
+                                <span class="file-hint">
+                                    Word, PDF, Excel, Images
+                                </span>
+
+                            </div>
+
+                            <button id="sendBtn" class="send-btn" title="Send message">
+                                ↑
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <p class="disclaimer">
+                        AI-generated content may contain errors. Please verify important information.
+                    </p>
+
+                </footer>
+
+            </div>
+
+            <!-- My Documents Page -->
+            <div id="documentsPage" class="page hidden">
+
+                <header class="top-header">
+                    <div>
+                        <h3>My Documents</h3>
+                        <p>Manage and organize your uploaded files.</p>
+                    </div>
+                    <span class="status-indicator">● Workspace</span>
+                </header>
+
+                <section class="documents-content">
+
+                    <!-- Toolbar -->
+                    <div class="documents-toolbar">
+                        <input
+                            type="text"
+                            id="documentSearch"
+                            placeholder="Search documents..."
+                        >
+
+                        <button id="createFolderBtn" class="create-folder-btn">
+                            + Create Folder
+                        </button>
+                    </div>
+
+                    <!-- Automatic Folders -->
+                    <h3>Folders</h3>
+
+                    <div class="folder-grid">
+
+                        <button class="folder-card" data-folder="All">
+                            📂
+                            <strong>All Files</strong>
+                            <small>View all documents</small>
+                        </button>
+
+                        <button class="folder-card" data-folder="Documents">
+                            📄
+                            <strong>Documents</strong>
+                            <small>Word and PDF files</small>
+                        </button>
+
+                        <button class="folder-card" data-folder="Spreadsheets">
+                            📊
+                            <strong>Spreadsheets</strong>
+                            <small>Excel and CSV files</small>
+                        </button>
+
+                        <button class="folder-card" data-folder="Images">
+                            🖼️
+                            <strong>Images</strong>
+                            <small>Image files</small>
+                        </button>
+
+                        <button class="folder-card" data-folder="Other">
+                            📁
+                            <strong>Other</strong>
+                            <small>Other file types</small>
+                        </button>
+
+                        <button class="folder-card" data-folder="Generated">
+                            ✨
+                            <strong>Generated</strong>
+                            <small>AI-created documents</small>
+                        </button>
+
+                    </div>
+
+                    <!-- Custom Folders -->
+                    <h3>Your Custom Folders</h3>
+
+                    <div id="customFolderList" class="folder-grid">
+                        <p class="empty-message">No custom folders yet.</p>
+                    </div>
+
+                    <!-- File List -->
+                    <h3>Recent Files</h3>
+
+                    <div class="file-list">
+
+                        <div class="file-list-header">
+                            <span>Name</span>
+                            <span>Type</span>
+                            <span>Location</span>
+                        </div>
+
+                        <div id="documentList">
+                            <p class="empty-message">
+                                No documents uploaded yet.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+            <!-- Recent History Page -->
+            <div id="historyPage" class="page hidden">
+
+                <header class="top-header">
+                    <div>
+                        <h3>Recent History</h3>
+                        <p>View your previous AI conversations.</p>
+                    </div>
+                </header>
+
+                <section class="documents-content">
+                    <p class="empty-message">
+                        Your conversation history will appear here.
+                    </p>
+                </section>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
